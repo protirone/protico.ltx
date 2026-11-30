@@ -50,6 +50,9 @@ ort: oraltrack
 oraltrack:
 	make oraltrack.pdf
 
+bld:
+	mkdir -p ${BLD}
+
 .SUFFIXES: .md .pdf 
 
 .md.pdf:
