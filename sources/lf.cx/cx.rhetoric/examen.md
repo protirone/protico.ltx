@@ -64,7 +64,19 @@ Lehrerin gibt jeder Schülerin einen Bewertungsbogen mit den Namen aller Schüle
 
 <!-- uebung::end -->
 
-Lösung: Lehrerin werten die Bögen insgesamt aus. (= Durchschnitt / Median aller Bewertungen)
+Lösung: Lehrerin werten die Bögen insgesamt aus
+
+* Jede Schülerin bewertet jeden Vortrag einer jeden Schülerin (auch den eigenen) hinsichtlich
+  * Inhalt (2 = WOW, 1 = ok, 0 = naja)
+  * Folien (2 = WOW, 1 = ok, 0 = naja)
+  * Präsentation (2 = WOW, 1 = ok, 0 = naja)
+* Maximale Punktzahl 6
+* Für jeden Schülerin durchschnittliche Punktezahl DS bestimmen:
+  * Summe aller Punkte, die sie von ihren Mitschülerinnen bekommen hat
+  * / Anzahl der bewertenden Schülerinnen
+* DS >= 4.8 = 1
+* 3.0 <= DS < 4.8 = 2
+* DS < 3 = 3
 
 
 ---
