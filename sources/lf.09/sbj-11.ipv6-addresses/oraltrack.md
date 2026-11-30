@@ -40,8 +40,6 @@ Anmerkung:
 <!-- uebung::start -->
 <span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">LF09:11:IPv6:01</span>
 
-Finden Sie mit `ipconfig` bzw.  `ifconfig` Ihre IPv6-Adresse im Schulnetz
-
 * [ ] Finden Sie Ihre IPv4- und Ihre IPv6-Adresse im Schulnetz
   * [ ] LNX: `ifconfig`
   * [ ] W11 : 
