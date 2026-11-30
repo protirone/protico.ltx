@@ -44,7 +44,7 @@ lesson-ort: bld oraltrack
 	  TGD="${BLD}/$${LFN}" && mkdir -p $${TGD} && \
     mv oraltrack.pdf $${TGD}/$${SJN}-oraltrack.pdf && \
 		mv examen.pdf $${TGD}/$${SJN}-examen.pdf && \
-		mv evaluation.pdf $${TGD}/$${SJN}-evaluation.pdf 	
+		cp evaluation.md $${TGD}/$${SJN}-evaluation.md 	
 	@ tree ${BLD}
 
 ort: oraltrack
@@ -52,7 +52,6 @@ ort: oraltrack
 oraltrack:
 	make oraltrack.pdf
 	make examen.pdf
-	make evaluation.pdf
 
 # --- SECTION ZENPRESE ---
 # recreates the zp document, releases it into the lesson directory tree
