@@ -42,7 +42,7 @@ Anmerkung:
 
 Finden Sie mit `ipconfig` bzw.  `ifconfig` Ihre IPv6-Adresse im Schulnetz
 
-* [ ] Finden Sie mit `ipconfig` bzw.  `ifconfig` Ihre IPv6-Adresse im Schulnetz
+* [ ] Finden Sie mit `ipconfig` bzw.  `ifconfig` bzw.`pwsh GetNetIPAddress` Ihre IPv6-Adresse im Schulnetz
 * [ ] Geben Sie die IPv6-Netzadresse des Schulnetzes an.
   
 <!-- uebung::end -->
@@ -191,119 +191,5 @@ Kleinstes mögliches Subnetting: /63-Netz ermöglicht 2 /64-Netze.
 
 Anmerkungen: [→ ZP:Sheet:6]
 
----
-
-[→ ZP:Sheet:7]
-
-<!-- uebung::start -->
-<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">LF09:11:IPv6:03</span>
-
-Ihre Start-up hat 2 Bereiche: Das Management (8 Personen mit je 4 Geräten) und 
-die Entwicklung (4 Personen mit je 8 Geräten). Keine Gruppe soll
-auf die Rechner der anderen Gruppe zugreifen können. Die Internetverbindung ist schon
-über einen Internetrouter mit globaler IPv4 - und Global Unicast IPv6 Addresse gewährleistet.
-Nach innen soll Firma ein IPv6-Netz ohne *Global Unicast Adressen* verwenden.
-
-* [ ] Setzen Sie ein passendes IPv6-Netz auf, das ein Personalwachstum von 400% mit abdeckt.
-
-  
-<!-- uebung::end -->
-
-Lösung: [→ ZP:Sheet:8]
-
-1. /64 Subnetz pro Abteilung bedeutet (2^64)-1 anschließbare Geräte. Das ist zukunftssicher.
-2. Nur *Unique Local*-Adressen mit Präfix `fc00:` verwenden.
-3. Aus 1. und 2. folgt: Durchnumerierung der Subnetze reicht
-
----
-
-### 4) IPv6-MacAdressen [→ ZP:Sheet:9]
-
-Grundfrage: Könnte man eine Mac-Adresse (weltweit eindeutig) nicht als IPv6-Adresse verwenden?
-
-Ausgang:
-
-* MAC-Adresse hat 6 Bytes
-* Die erste 3 spezifizieren den Hardwarehersteller
-* Die letzten drei sind die Interfacenummer = Netzwerkkarten-ID. 
-  
-MAC-Adresse sollte als in eine IPv6 *Link Local Unicast Address* umgewandelt werden können
-
-Umwandlungsalgorithmus: **[→ ZP:Sheet:10]**
-
-* Mac-Adresse (Hex-Notation) in zwei 3-Byte-Blöcke aufteilen:
-  * `(52:74:f2:b1:a8:7f` → `52:74:f2 und b1:a8:7f)`
-* Dazwischen den Wert FF:FE einfügen: 
-  * `(52:74:f2 + FF:FE + b1:a8:7f` → `52:74:f2:FF:FE:b1:a8:7f)`
-* Ergebnis in die IPv6-Format umformen: 
-  * `(52:74:f2:FF:FE:b1:a8:7f` → `5274:f2ff:feb1:a87f )`
-* Das erste Oktett in Binärnotation umwandeln und das 7. Bit invertieren
-  * `(52` → `01010010` → `01010000)`
-* Binärwert in Hex-Code umwandeln
-  * `(01010000` → `50)`
-* Das erste Oktet durch den neuen Wert ersetzen:
-  * `(5274:f2ff:feb1:a87f` → `5074:f2ff:feb1:a87f)`
-* Dem Ganzen das Link-Local-Prefix `fe80::` voransetzen:
-  *  `( 5074:f2ff:feb1:a87f` → `fe80::5074:f2ff:feb1:a87f)`
-
-Warum die Bit-Konvertierung? 
-
-* Um der Begrenzung der traditionellen Mac-Adresse zu kommen, ist das EUI-64 Format für Mac-Adressen erfunden worden.
-* Im EUI-64 Format soll das 7 Bit (wie im alten 48-Bit-Format) anzeigen, ob die MAC-Adresse 
-  global unique = administriert ist, oder lokal generiert worden ist. 
-* Algorithmus verändert eine global administrierte MAC-Adresse lokal: ergo muss sie den uniquen Status verlieren. 
-* Deshalb die Inversion der 7. Bits.
-*  [ → [https://ben.akrin.com/mac-address-to-ipv6-link-local-address-online-converter/](https]://ben.akrin.com/mac-address-to-ipv6-link-local-address-online-converter/)]
-*  [ → [https://community.cisco.com/t5/networking-knowledge-base/why-we-flip-the-7th-bit-in-eui-64-a-comprehensive-analysis/ta-p/4951015](https://community.cisco.com/t5/networking-knowledge-base/why-we-flip-the-7th-bit-in-eui-64-a-comprehensive-analysis/ta-p/4951015)]
-*  
-
-CISCO Community sagt dazu:
-
-1. "The 7th bit in a MAC address is known as the Universal/Local (U/L) bit, which indicates whether the address is globally administered or locally administered."
-2. "When this bit is set to '0' the address is considered globally unique, and when it is set to '1' it signifies a locally administered address."
-3 "Inverting the 7th bit (U/L bit) ensures that the resulting identifiers are appropriately designated for local significance, avoiding conflicts with globally administered addresses and allowing for efficient local network configuration."
-
-Daraus folgt: Wäre das 7. Bit schon gesetzt, würde es - 'invertiert' - eine lokal generierte MAC/Ipv6-Adresse als global verwaltet markieren.
-
-Es gibt Anmerkungen, dass das 'Flippen' in der Spezifikation besser formuliert werden sollte. ([https://forums.whirlpool.net.au/archive/2324153]) 
-
-*Hinweis:* Liest man die Erklärungen genau, geht es nur deshalb um das 'Flippen'
-/ Invertieren des  7Bits, weil es als gesetzt vorausgesetzt wird. Von der Idee her
-muss es gelöscht werden, wenn es gesetzt ist.
-
-Anmerkung zu **DHCP** in IPv6: **[→ ZP:Sheet:11]**
-
-1. Es heißt, man spare sich in IPv6 den DHCP-Server.
-2. Das stimmt nur bzgl. der IPv6-Kommunikation in einer Broadcast-Domain: Die Link-Local-Unicast-Adresse kann aus der MAC ausgerechnet werden.
-3. Also: In einer BCD tatsächlich kein DHCP nötig.
-4. Tatsächlich gibt es auch einen DHCP-v6 Dienst: [https://en.wikipedia.org/wiki/DHCPv6](https://en.wikipedia.org/wiki/DHCPv6)
-
-
----
-
-<!-- uebung::start -->
-<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">LF09:11:IPv6:04</span>
-
-* [ ] Ermitteln Sie über `ipconfig` bzw. `ifconfig` die MAC-Adresse Ihrer Netzwerkkarte.
-* [ ] Wandeln Sie die in eine IPv6 Link-Local-Unicast-Adresse um.
-* [ ] Ermitteln Sie Ihre reale Link-Local-Unicast-Adresse. Gibt es einen Zusammenhang?
-
-<!-- uebung::end -->
-
-**Lösung:**
-
-1. MAC-Adresse feststellen: `a0:d3:65:d3:60:ee`
-2. splitten und FF:FE einfügen: `a0:d3:65:ff:fe:d3:60:ee`
-3. in IPv6-Format umwandeln: `a0d3:65ff:fed3:60:ee`
-4. erstes Oktett in Binärnotation umwandeln: `a0` = `10100000`
-5. 7. Bit invertieren: `10100000` = `10100010`
-6. in Hexzahl zurück verwandeln: `10100010` = `a2`
-7. erstes Oktett durch neuen Wert ersetzen `a0d3:65ff:fed3:60:ee` = `a2d3:65ff:fed3:60:ee`
-8. das Link-Local-Unicast-Prefix voransetzen: `fe00::a2d3:65ff:fed3:60:ee`
-9. real `fe80::4645:ebfc:8c20:fc82`
-
-
-
----
 
 

@@ -323,83 +323,6 @@ nach  \href{https://de.wikipedia.org/wiki/IPv6}{https://de.wikipedia.org/wiki/IP
 \end{frame}
 
 \begin{frame}
-  \frametitle{LF03:11:IPv6-Segmentierung:Übung}
-  \begin{center}
-    \includegraphics[height=7.2cm]{\imgLf/ipv6-segmentation-task.png}
-  \end{center}
-\end{frame}
-
-\begin{frame}
-  \frametitle{LF03:11:IPv6-Segmentierung:Lösung}
-  \begin{center}
-    \includegraphics[height=7.5cm]{\imgLf/ipv6-segmentation-solution.png}
-  \end{center}
-\end{frame}
-
-\begin{frame}
-  \frametitle{LF03:11: die MAC-Adresse als Link Local Unicast Addr.}
-
-  \begin{footnotesize}
-
-  \begin{center}
- 
- \begin{bfseries}Link Local Unicast Address\end{bfseries} = \textcolor{red}{nicht routbare Adresse im lokalen Netz}
-
- \vspace{0.5cm}
-  $\Rightarrow$
-
- \vspace{0.5cm}
-  sozusagen eine  \begin{bfseries}\textcolor{blue}{IPv6-Mac-Adresse}\end{bfseries}
-
- \vspace{0.5cm}
-  $\Rightarrow$
-
- \vspace{0.5cm}
-  Warum die nicht aus realer MAC-Adresse 'konstruieren'?
- 
-  \vspace{0.5cm}
-
-  \end{center}
-  \begin{tiny}
-    \textcolor{blue}{Idee:} \textcolor{gray}Link Local Unicast Prefix \texttt{FE80} + viele 0en + 6Byte Mac-Adresse?
-  \end{tiny}
-\end{footnotesize}
-
-\end{frame}
-
-
-
-\begin{frame}
-  \frametitle{LF03:11: die MAC-Adresse als Link Local Unicast Addr.}
-
-  \begin{footnotesize}
-
-  \begin{itemize}
-    \item Mac-Adresse (Hex-Notation) in zwei 3-Byte-Blöcke aufteilen:\\
-    \qquad \texttt{52:74:f2:b1:a8:7f} $\rightarrow$ \texttt{52:74:f2} und \texttt{b1:a8:7f}.
-    \item Dazwischen den Wert \texttt{FF:FE} einfügen: \\
-    \qquad \texttt{52:74:f2} + \texttt{FF:FE} + \texttt{b1:a8:7f} $\rightarrow$ \texttt{52:74:f2:FF:FE:b1:a8:7f}.
-    \item Das Ergebnis in die IPv6-Format umwandeln: \\
-    \qquad \texttt{52:74:f2:FF:FE:b1:a8:7f} $\rightarrow$ \texttt{5274:f2ff:feb1:a87f}.
-    \item Das erste Oktett in Binärnotation umwandeln: \\
-    \qquad \texttt{52} $\rightarrow$ \texttt{01010010}
-    \item Das 7 Bit invertieren: \\
-    \qquad \texttt{01010010} $\rightarrow$ \texttt{01010000}.
-    \item Ergebnis in Hex-Notation umwandeln:\\ 
-    \qquad \texttt{01010000} $\rightarrow$ \texttt{50}.
-    \item Das erste Oktett durch den neuen Wert ersetzen \\
-    \qquad \texttt{5274:f2ff:feb1:a87f} $\rightarrow$ \texttt{5074:f2ff:feb1:a87f}.
-    \item Dem Ganzen das Link-Local-Prefix voransetzen: \\
-    \qquad \texttt{fe80::} voran ( \texttt{5074:f2ff:feb1:a87f} $\rightarrow$ \texttt{fe80::5074:f2ff:feb1:a87f}.
-  \end{itemize}
-
-
-\end{footnotesize}
-
-\end{frame}
-
-
-\begin{frame}
   \frametitle{LF03:11:IPv6-Vorteile}
 
   \begin{footnotesize}
@@ -415,5 +338,7 @@ nach  \href{https://de.wikipedia.org/wiki/IPv6}{https://de.wikipedia.org/wiki/IP
 \end{footnotesize}
 
 \end{frame}
+
+
 
 

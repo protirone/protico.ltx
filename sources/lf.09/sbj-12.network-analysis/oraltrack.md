@@ -59,7 +59,7 @@ speedport.ip ether   c4:e5:32:15:a6:bc   C          wlp113s0f0
 ```
 
 #### 3.2 `ifconfig` 
-(unter W11: `ipconfig /all`)
+(unter W11: `ipconfig /all` oder `pwsh Get-NetIPAddress`)
 
 > "[...] is used to configure [or display] the kernel-resident network interfaces" [ → man(ifconfig)]
 
@@ -114,7 +114,7 @@ nur unter Windows 11
 
 * steht für *Network Shell* [ → [https://learn.microsoft.com/de-de/windows-server/administration/windows-commands/netsh](https://learn.microsoft.com/de-de/windows-server/administration/windows-commands/netsh)]
 * wird von einer Shell -- z.B. pwsh -- aus aufgerufen
-* ist selbst eine Shell, die Netzwerkbefehle entgegennimmt und ausführt
+* ist selbst eine Shell, die Netzwerkbefehle entgegennimmt und ausführt,
 * arbeitet mit ineinander verschachtelten Kontexten gefolgt von einem Befehl und dessen Parameter
 
 Beispiele:

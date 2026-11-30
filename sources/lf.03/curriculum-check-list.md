@@ -35,7 +35,6 @@
 |  | Netzwerk | Layer \& Typologien | lf.03/sbj-02.network-concepts* |
 |  | Netzwerk | Taxonomien |  lf.03/sbj-02.network-concepts* |
 |  | Patterns | Systemarchitekturen |  lf.03/sbj-03.architectures* |
-|  | Patterns | Graphentheorie / Sortieralgorithmen | lf.11a/sbj-01.sort-search* |
 |  | Patterns | RAID | lf.cx/cx.raid* |
 
 

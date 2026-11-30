@@ -42,7 +42,12 @@ Anmerkung:
 
 Finden Sie mit `ipconfig` bzw.  `ifconfig` Ihre IPv6-Adresse im Schulnetz
 
-* [ ] Finden Sie mit `ipconfig` bzw.  `ifconfig` Ihre IPv6-Adresse im Schulnetz
+* [ ] Finden Sie Ihre IPv4- und Ihre IPv6-Adresse im Schulnetz
+  * [ ] LNX: `ifconfig`
+  * [ ] W11 : 
+    * [ ] `pwsh Get-NetIPAddress` oder
+    * [ ] `netsh interface ipv6 show addresses`
+    * [ ] `netsh interface ipv4 show addresses`
 * [ ] Geben Sie die IPv6-Netzadresse des Schulnetzes an.
   
 <!-- uebung::end -->
