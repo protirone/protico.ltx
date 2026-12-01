@@ -48,7 +48,7 @@ Wie im realen Berufsleben: **_eine überraschende Kommunikationsaufgabe_**, der 
 * Wie hat die Präsentation von XYZ auf Sie gewirkt?
 * Wir bewerten nicht! Es gibt kein richtig oder falsch! 
 * Für die Vortragende geht es um die Frage, ob es funktioniert hat.
-* Für das Publikum / die Feedbackgeberinnen: Worauf haben Sie wie reagiert?
+* Für das Publikum / die Feedbackgeberrinnen: Worauf haben Sie wie reagiert?
 * Für uns Vortragende ist es wertvoll zu erfahren, wie wir gewirkt haben.
 
 * Wie hat der Auftritt auf Sie gewirkt?
@@ -328,7 +328,7 @@ Konzept:
 
 1. Lehrerin verteilt die Bewertungstemplates, die noch nur ihren Namen enthält. 
 2. Sie erläutert die drei Bewertungsdimensionen.
-3. Anschließend präsentiert sie den Rhethorik-zenpräse und lässt ihr Tun bewerten.
+3. Anschließend präsentiert sie den Rhethorik-Zenpräse und lässt ihr Tun bewerten.
 
 > Ziel: Die Schülerinnen sollen das Bewerten geübt haben, bevor sie sich bei den eigenen Präsentationen gegenseitig bewerten.
 

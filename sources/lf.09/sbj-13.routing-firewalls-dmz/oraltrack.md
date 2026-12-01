@@ -211,6 +211,15 @@ Lösung: **[→ ZP:Sheet:7]**
 
 Lösung: **[→ ZP:Sheet:8]**
 
+Hinweis:
+
+* Firewall zwischen SD und PROD formal nicht nötig:
+  * Keine Einträge in Routingtable des Hauptrouters, keine Weiterleitung an Router zwischen SD und PROD. (Aber: besser ist besser ;-) 
+* Firewall auf dem MNG-Router formal nicht nötig:
+  * Könnte durch Firewall im Hauptrouter abgedeckt werden.
+  * Aber: Unterbindet unerlaubten Traffic von den MNG-Rechnern aus. [Dank an Edgar, 11IP25]
+
+
 ---
 
 ### 4) Demilitarized Zone DMZ  **[→ ZP:Sheet:9]**

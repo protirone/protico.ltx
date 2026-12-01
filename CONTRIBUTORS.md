@@ -30,5 +30,6 @@ These are the (main) contributors to the project *proTirone*
 * Gewerbliche Schulen Dillenburg / Klasse 10ia26 mit
     Artem, Hannah, Leon, Luca, Lynn, Mark, Mohammad, Nesli, 
     Philipp, Vincent 
+* Edgar aus Gewerbliche Schulen Dillenburg / Klasse 11ip25
 * hellerKopf (fachinformatiker.de)
   
