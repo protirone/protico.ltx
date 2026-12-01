@@ -1,0 +1,22 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} (C) 2025 K.Reincke: proTirone snippet [CC\PYGZhy{}BY\PYGZhy{}4.0]}
+
+\PYG{c+c1}{\PYGZsh{} ssh admin@192.168.1.225 \PYGZlt{}\PYGZlt{} HDOC}
+ip\PYG{+w}{ }route\PYG{+w}{ }add\PYG{+w}{ }\PYG{l+m}{192}.168.1.128/27\PYG{+w}{ }via\PYG{+w}{ }\PYG{l+m}{192}.168.1.229\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{} RN1 \PYGZgt{} FIN}
+ip\PYG{+w}{ }route\PYG{+w}{ }add\PYG{+w}{ }\PYG{l+m}{192}.168.1.192/28\PYG{+w}{ }via\PYG{+w}{ }\PYG{l+m}{192}.168.1.228\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{} RN1 \PYGZgt{} HR}
+ip\PYG{+w}{ }route\PYG{+w}{ }add\PYG{+w}{ }\PYG{l+m}{192}.168.1.160/27\PYG{+w}{ }via\PYG{+w}{ }\PYG{l+m}{192}.168.1.227\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{} RN1 \PYGZgt{} MNG}
+ip\PYG{+w}{ }route\PYG{+w}{ }add\PYG{+w}{ }\PYG{l+m}{192}.168.1.64/26\PYG{+w}{ }via\PYG{+w}{ }\PYG{l+m}{192}.168.1.226\PYG{+w}{  }\PYG{c+c1}{\PYGZsh{} RN1 \PYGZgt{} SD}
+\PYG{c+c1}{\PYGZsh{}ip route add 192.168.1.208/28 via 192.168.1.226 \PYGZsh{} RN1 \PYGZgt{} PROD !allowed}
+\PYG{c+c1}{\PYGZsh{}HDOC}
+
+\PYG{c+c1}{\PYGZsh{} ssh admin@192.168.1.226 \PYGZlt{}\PYGZlt{} HDOC}
+ip\PYG{+w}{ }route\PYG{+w}{ }add\PYG{+w}{ }\PYG{l+m}{192}.168.1.208/28\PYG{+w}{ }via\PYG{+w}{ }\PYG{l+m}{192}.168.1.67\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{} SD \PYGZgt{} PROD}
+ip\PYG{+w}{ }route\PYG{+w}{ }add\PYG{+w}{ }\PYG{l+m}{192}.168.1.160/27\PYG{+w}{ }via\PYG{+w}{ }\PYG{l+m}{192}.168.1.66\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{} SD \PYGZgt{} MNG}
+\PYG{c+c1}{\PYGZsh{}HDOC}
+\PYG{c+c1}{\PYGZsh{} ssh admin@192.168.1.209 KEINE RÜCKROUTE VON PROD \PYGZgt{} DEV}
+\PYG{c+c1}{\PYGZsh{} ssh admin@192.168.1.227 \PYGZlt{}\PYGZlt{} HDOC}
+ip\PYG{+w}{ }route\PYG{+w}{ }add\PYG{+w}{ }\PYG{l+m}{192}.168.1.64/26\PYG{+w}{ }via\PYG{+w}{ }\PYG{l+m}{192}.168.1.163\PYG{+w}{  }\PYG{c+c1}{\PYGZsh{} MNG \PYGZgt{} SD}
+ip\PYG{+w}{ }route\PYG{+w}{ }add\PYG{+w}{ }\PYG{l+m}{192}.168.1.192/28\PYG{+w}{ }via\PYG{+w}{ }\PYG{l+m}{192}.168.1.162\PYG{+w}{ }\PYG{c+c1}{\PYGZsh{} MNG \PYGZgt{} HR}
+\PYG{c+c1}{\PYGZsh{}HDOC}
+\PYG{c+c1}{\PYGZsh{} ...}
+\end{MintedVerbatim}

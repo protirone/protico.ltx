@@ -10,7 +10,7 @@ ip route add 192.168.1.64/26 via 192.168.1.226  # RN1 > SD
 
 # ssh admin@192.168.1.226 << HDOC
 ip route add 192.168.1.208/28 via 192.168.1.67 # SD > PROD
-ip route add 192.168.1.160/67 via 192.168.1.66 # SD > MNG
+ip route add 192.168.1.160/27 via 192.168.1.66 # SD > MNG
 #HDOC
 # ssh admin@192.168.1.209 KEINE RÜCKROUTE VON PROD > DEV
 # ssh admin@192.168.1.227 << HDOC
