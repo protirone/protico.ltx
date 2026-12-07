@@ -457,7 +457,7 @@ TQM
   * *Steuern* =  verankere gefundenen Verbesserungen im Alltagsbetrieb 
 * vgl. [https://de.wikipedia.org/wiki/DMAIC](https://de.wikipedia.org/wiki/DMAIC) 
 
-### K) Zwischenfazit
+### K) Zwischenfazit **[→ ZP:Sheet:14]**
 
 Betrachtet haben Sie bis jetzt einige Methoden / Prozesse 
 
@@ -486,6 +486,15 @@ Lösung: DPMO und Six Sigma
 
 ### L) DPMO 
 
+#### L.1) Normalverteilung
+**[→ ZP:Sheet:15]**
+
+#### L.2) Standardabweichung
+**[→ ZP:Sheet:16]**
+
+#### L.3) DPMO 
+**[→ ZP:Sheet:17]**
+
 DPMO
 
 * ist zentrale Kenngröße für die Qualität eines Prozesses
@@ -495,6 +504,12 @@ DPMO
   * ermittle die Anzahl der produzierten / verglichenen Einheiten (units) = N im Bezugszeitraum
   * ermittle die Anzahl der *möglichen* Fehler pro produzierter / verglichener Einheit = O(opportunities)
   * berechne den DPMO-Wert nach der Formel **`DPMO=(D/(N\*O))*1,000,000`**
+
+Was mus man zusätzlich tun, um den DPMO-Wert zu ermitteln?
+
+1. Definiere, was eine Unit ist.
+2. Definiere, welche Fehler beim Erzeugen einer Unit auftreten können (= welche berücksichtigt werden)
+3. Ermittle, wieviel Fehler pro Erzeugen einer Unit auftreten kömmen.
 
 ---
 
@@ -512,6 +527,9 @@ Meine Frau beschwert sich gelegentlich über die Qualität unseres Einkaufsproze
   * Und jedes Mal kaufte ich die veganen Wurstscheiben in Plastik, was sogar nicht umweltfreundlich sei.
 
 * [ ] Berechnen Sie den DPMO-Wert unseres Einkaufsprozesses.
+* [ ] Machen Sie 3 Verbesserungsvorschläge.
+* [ ] Implementieren Sie diese in einer neuen Prozessdokumentation [BMPN, EPK]
+* [ ] Berechnen Sie den neuen DPMO-Wert fürs nächste Jahr.
 
 <!-- uebung::end -->
 
@@ -519,7 +537,7 @@ Lösung:
 
 ---
 
-### M) SixSigma 
+### M) SixSigma **[→ ZP:Sheet:18]**
 
 * gilt als Kennzahl der Prozessgüte
 * sagt eigentlich nur etwas über die Güte eines Prozesses im Vergleich zu vorherigen Prozessversionen aus,
@@ -583,4 +601,18 @@ Zusammenspiel von **Normalverteilung** und **SixSigma**:
   * DPMO 0 ist praktisch nicht erreichbar.
   * Der beste DPMO Wert wird bei 3,4 festgelegt.
 
+---
 
+<!-- uebung::start -->
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11c:sbj02:Process Improvement:07**</span>
+
+* [ ] Berechnen Sie den 6Sigma-Wert unseres Einkaufsprozesses.
+* [ ] Machen Sie 3 Verbesserungsvorschläge.
+* [ ] Implementieren Sie diese in einer neuen Prozessdokumentation [BMPN, EPK]
+* [ ] Berechnen Sie den 6Sigma-Wert  fürs nächste Jahr.
+
+<!-- uebung::end -->
+
+Lösung:
+
+---
