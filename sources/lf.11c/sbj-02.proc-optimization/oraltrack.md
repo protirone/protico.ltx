@@ -527,9 +527,6 @@ Meine Frau beschwert sich gelegentlich über die Qualität unseres Einkaufsproze
   * Und jedes Mal kaufte ich die veganen Wurstscheiben in Plastik, was sogar nicht umweltfreundlich sei.
 
 * [ ] Berechnen Sie den DPMO-Wert unseres Einkaufsprozesses.
-* [ ] Machen Sie 3 Verbesserungsvorschläge.
-* [ ] Implementieren Sie diese in einer neuen Prozessdokumentation [BMPN, EPK]
-* [ ] Berechnen Sie den neuen DPMO-Wert fürs nächste Jahr.
 
 <!-- uebung::end -->
 
