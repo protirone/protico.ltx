@@ -148,4 +148,5 @@ Nehmen wir an, ich hätte überraschend doch noch 256 routbare, unverbrauchte IP
   
 <!-- uebung::end -->
 
+Lösung: [→ ZP:Sheet:8+9]**
 ---
