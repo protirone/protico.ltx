@@ -20,7 +20,7 @@ Aber:
 * Sie müssen **syntaktisch** und **semantisch** interpretiert = **aufbereitet** werden.
 
 
-### [2] Begriffe / Definitionen
+### [2] Begriffe / Definitionen **[→ ZP:Sheet:3]**
 
 * **Interne Daten** :- 
   * entstehen bei der Ausführung / Durchführung firmeneigener Prozesse
@@ -100,7 +100,10 @@ In sehr großen Datenmengen machen obige Begriffe keinen Sinn mehr, weil das, wo
 * Evaluierung (exemplarischer Vergleich mit Weltausschnitten)
 * Bereitstellung der Ergebnisse für eine Geschäftsverbesserung
 
-### [3] Sprung in die konkrete Datenanalyse **[→ ZP:Sheet:3]**
+
+*Zusammenfassung der Dimensionen:* **[→ ZP:Sheet:4]**
+
+### [3] Sprung in die konkrete Datenanalyse **[→ ZP:Sheet:5]**
 
 ---
 
@@ -117,7 +120,7 @@ In sehr großen Datenmengen machen obige Begriffe keinen Sinn mehr, weil das, wo
 
 Dieser Lösung nähern wir uns schrittweise:
 
-### [4] Phasen der Datenanalyse **[→ ZP:Sheet:4]**
+### [4] Phasen der Datenanalyse **[→ ZP:Sheet6]**
 
 Analyse von Daten folgt immer dem Schema:
 
@@ -153,14 +156,29 @@ Analyse von Daten folgt immer dem Schema:
   2. SYDA.K mit fertigen Konvertern, Datenbibliotheken und Interpretersprachen
 4. Schreiben Sie Ihren Konverter mit einer Zwischenrepräsentation, die Sie für spätere Mess- und Zählfunktionen wieder verwenden können.
 
-### [5] Probleme der Byte-Interpretation (SYDA.I) **[→ ZP:Sheet:5]**
+### [5] Probleme der Byte-Interpretation (SYDA.I) 
 
 * Bei der Datenanalyse der erste Blick immer mit einem HEX-Editor! 
 * Erst der zweite mit einem 'normalen' Code-Editor.
 
 Warum: Editoren interpretieren Bytewerte und -folgen schon als Zeichen. Man sieht so nicht, welche Zahlen (Bytes) wirklich auf der Platte stehen.
 
-**Zur Frage der (Text)Codierung**:
+**Zur Frage der (Text)Codierung**: **[→ ZP:Sheet:7]**
+
+---
+
+<!-- uebung::start -->
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:02**</span>
+
+Gesetzt, Sie fänden die gezeigten zwei Bytes nebeneinander mit den gezeigten Bits
+* [ ] Wie können Sie diese Bits / Bytes interpretieren?
+
+<!-- uebung::end -->
+
+Lösung: **[→ ZP:Sheet:8]**
+
+---
+
 
 Ein Byte repräsentiert **entweder** *eine Zahl* oder *ein Zeichen*! Was davon in welchem Kontext ist Interpretationssache.
 
@@ -171,7 +189,7 @@ Ein Byte repräsentiert **entweder** *eine Zahl* oder *ein Zeichen*! Was davon i
 
 Byte = Zeichen ergibt
 
-* 7Bit-Ascii = (American Standard Code for Information Interchange) - 
+* 7Bit-Ascii **[→ ZP:Sheet:9]** = (American Standard Code for Information Interchange) - 
   * Zeichensatz: 7bit-Encodierung für den angelsächischen Raum. 
   * Wertebereich: 0x00 - 0x7f: 
     * `0x00-0x1F`: nicht druckbare (Drucker) Steuerzeichen
@@ -179,7 +197,7 @@ Byte = Zeichen ergibt
     * `0x30-0x3F`: Ziffern und mathematische Sondersymbole
     * `0x40-0x5F`: 26 Großbuchstaben, Klammern, (Satz)Zeichen
     * `0x60-0x7F`: 26 Kleinbuchstaben, Klammern, (Satz)Zeichen
-* 8Bit-Ascii = ANSI (American National Standards Institute)   
+* 8Bit-Ascii **[→ ZP:Sheet:10]** = ANSI (American National Standards Institute)   
   * Zeichensatz: 8bit-Encodierung für den europäischen Raum.
   * Wertebereich: 
     * 0x00 - 0xFF: 
@@ -201,7 +219,7 @@ Byte = Zeichen ergibt
 
 **Problem:** Würde man nur Unicode verwenden, wären alle Texte sehr,sehr groß.
 
-**Lösung:** **UTF8** = Unicode Transformation Format - 8 Bit **[→ ZP:Sheet:6]**
+**Lösung:** **UTF8** = Unicode Transformation Format - 8 Bit **[→ ZP:Sheet:11]**
 
 * Jede Unicode-Zahl wird in eine Zahl bestehend aus 1 - 4 Bytes transformiert.
 * Besteht die UTF-8-Zahl aus 1 Byte, ist das höchste Bit 0. Die restlichen Bits sind wie im 7Bit-Ascii mit Zeichen belegt.
@@ -236,7 +254,21 @@ vgl.
 * [https://www.w3schools.com/charsets](https://www.w3schools.com/charsets)
 
 
-### [6] Verfahren beim Konverterbau **[→ ZP:Sheet:7]**
+---
+
+<!-- uebung::start -->
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:03**</span>
+
+* [ ] Konzipieren Sie einen Algorithmus für ein Bash-Skript, mit dem Sie die einzeilige Datei `dsp.alpha.xyz` so in mehrere Zeilen aufteilen können, dass pro Zeile ein Datensatz steht.
+* [ ] Formulieren Sie das Problem für eine jede Datenkonvertierung.
+* [ ] Finden Sie eine für diesen Fall passende Lösung.
+
+<!-- uebung::end -->
+
+---
+
+
+### [6] Verfahren beim Konverterbau **[→ ZP:Sheet:13]**
 
 Ein **Konverter**
 
@@ -283,7 +315,7 @@ Eine explizite Zwischenrepräsentation (mit hard-gecodeten Beispieldaten) mit Ad
 ---
 
 <!-- uebung::start -->
-<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:02**</span>
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:04**</span>
 
 Was wäre das MVP für einen Konverter für gegebene Inputdaten im Format IF und gewünschten Outputformat OF? 
 
@@ -294,7 +326,7 @@ Was wäre das MVP für einen Konverter für gegebene Inputdaten im Format IF und
 
 ---
 
-*Lösung*: Verschiedene Ansätze denkbar. Meine bevorzugte Variante:  **[→ ZP:Sheet:8]**
+*Lösung*: Verschiedene Ansätze denkbar. Meine bevorzugte Variante:  **[→ ZP:Sheet:14]**
 
 
 1. **MVP**: der leere Konverter mit hart-gecodeter initialisierter ZPR, Funktions-/Methodenhülsen und passendem *main*-Bereich
@@ -313,7 +345,7 @@ Begründung:
 ---
 
 <!-- uebung::start -->
-<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:03**</span>
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:05**</span>
 
 * [ ] Laden Sie sich die Datei `dsp.beta.xyz` herunter.
 * [ ] Durchlaufen Sie mit diesen Daten alle Schritte der syntaktischen Aufbereitung:
@@ -335,22 +367,22 @@ Hinweis:
 
 *Lösung*: 
 
-* (SYDA.A, - SYDA.R + SEDA.K): Datenkorrektur **[→ ZP:Sheet:9]**
-* Weltausschnitt der Daten: Tageslängen **[→ ZP:Sheet:10]**
-* Konverter MVP: **[→ ZP:Sheet:11]**
+* (SYDA.A, - SYDA.R + SEDA.K): Datenkorrektur 
+* Weltausschnitt der Daten: Tageslängen 
+* Konverter MVP:
   * Die Funktionen sind insofern leer, als sie nur sagen, was sie tun, ohne es tatsächlich zu tun.
-* Konverter VP-0.1: **[→ ZP:Sheet:12]**
+* Konverter VP-0.1: 
   * Die hinzugefügte Schreibadapter
     * iteriert über die Liste von Dictionaries in den hardgecodete Testdaten (L21)
     * nutzt f-Strings, um einen Datensatz neu zusammenzusetzen und zu schreiben. (L22)
-* Konverter VP-0.2/3: **[→ ZP:Sheet:13]**: importierbares Modul mit
+* Konverter VP-0.2/3: : importierbares Modul mit
   * A) einem Leseadapter (L5ff)
     * liest die CSV zeilenweise ein (L10),
     * entfernt überflüssige Whitespaces vor und nach dem Datensatz,
     * spaltet die Zeile anhand der Kommata,
     * fügt ein entsprechendes Dictionary in die Liste der Datensätze hinzu,
   * B) einem weiteren Schreibadapter (analog zu VP-0.1). (L26ff)
-* Konverter VP-1.0: **[→ ZP:Sheet:14]** 
+* Konverter VP-1.0: 
   * importiert Adapter-Modul
   * verwendet Kommandozeilenparameter um Zielformate etc. auswählbar zu machen
   * lässt die Daten einlesen (L25)

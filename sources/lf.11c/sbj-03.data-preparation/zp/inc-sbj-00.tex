@@ -6,6 +6,22 @@
 \selectlanguage{ngerman}
 
 \begin{frame}  
+  \frametitle{LF11c:03:Datenanalyse}
+
+  \begin{center}
+    \includegraphics[height=7.5cm]{\imgLf/hello-world.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}  
+  \frametitle{LF11c:03:Datenanalyse}
+
+  \begin{center}
+    \includegraphics[height=7.5cm]{\imgLf/data-concepts.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}  
   \frametitle{LF11c:03:Datenanalyse:Dimensionen}
 
   \begin{center}
@@ -31,7 +47,82 @@
 \begin{frame}  
   \frametitle{LF11c:03:Datenaufbereitung:Byte-Interpretation}
   \begin{center}
-    \includegraphics[height=7.5cm]{\imgGl/byte-interpretation.png}
+    \includegraphics[height=2cm]{\imgLf/byte-number-signs-pure.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}  
+  \frametitle{LF11c:03:Datenaufbereitung:Byte-Interpretation}
+  \begin{center}
+    \includegraphics[height=7.5cm]{\imgLf/byte-number-signs-filled.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}  
+  \frametitle{LF11c:03:Datenaufbereitung::7-Bit-ASCII}
+  \begin{center}
+  \begin{footnotesize}
+
+  \begin{tabular}{>{\bfseries\ttfamily}c | *{16}{>{\ttfamily}c}}
+    + & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} \\
+    \rowcolor{gray!12}
+    00 & 
+    \tiny{NUL} & \tiny{SOH} & \tiny{STX} & \tiny{ETX} & 
+    \tiny{EOT} & \tiny{ENQ} & \tiny{ACK} & \tiny{BEL} & 
+    \tiny{BS}  & \tiny{HT}  & \tiny{LF}  & \tiny{VT}  & 
+    \tiny{FF}  & \tiny{CR}  & \tiny{SO}  & \tiny{SI}  \\
+    10 & 
+    \tiny{DLE} & \tiny{DC1} & \tiny{DC2} & \tiny{DC3} & 
+    \tiny{DC4} & \tiny{NAK} & \tiny{SYN} & \tiny{ETB} & 
+    \tiny{CAN} & \tiny{EM}  & \tiny{SUB} & \tiny{ESC} & 
+    \tiny{FS}  & \tiny{GS}  & \tiny{RS}  & \tiny{US}  \\
+    20 & \tiny{SP} & ! & " & \# & \$ & \% & \& & ' & ( & ) & * & + & , & - & . & \\
+    30 & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & : & ; & < & = & > & ? \\
+    40 & @ & A & B & C & D & E & F & G & H & I & J & K & L & M & N & O \\
+    50 & P & Q & R & S & T & U & V & W & X & Y & Z & [ & \textbackslash & ] & \^{} & \_ \\
+    60 & \textasciigrave & a & b & c & d & e & f & g & h & i & j & k & l & m & n & o \\
+    70 & p & q & r & s & t & u & v & w & x & y & z & \{ & | & \} & \textasciitilde & \tiny{DEL} \\
+    80 \\
+    90 \\
+    A0 \\
+    B0 \\
+    C0 \\
+    D0 \\
+    E0 \\
+    F0 \\
+  \end{tabular}
+  \end{footnotesize}
+  \end{center}
+\end{frame}
+
+
+\begin{frame}  
+  \frametitle{LF11c:03:Datenaufbereitung::8-Bit-ASCII}
+  \begin{center}
+    \begin{footnotesize}
+    \includegraphics[height=2cm]{\imgLf/ascii-7bit-table.png}
+
+    \vspace{0.5cm}
+
+    \begin{columns}
+    \column{0.2\textwidth}
+      \textbf{ISO-Latin-1} \\
+      \texttt{ISO-8859-1} \\
+      westeuropäisch
+    \column{0.2\textwidth}
+      \textbf{ISO-Latin-2} \\
+      \texttt{ISO-8859-2}  
+      mitteleuropäisch
+    \column{0.1\textwidth}
+      ...
+    \column{0.3\textwidth}
+      \textbf{ISO-Latin-9} \\
+      \texttt{ISO-8859-15} \\
+      westeuropäisch mit €
+    \column{0.1\textwidth}
+      ... 
+    \end{columns}
+    \end{footnotesize}
   \end{center}
 \end{frame}
 

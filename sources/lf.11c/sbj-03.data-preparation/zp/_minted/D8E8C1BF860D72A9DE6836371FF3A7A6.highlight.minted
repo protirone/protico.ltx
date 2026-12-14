@@ -1,0 +1,34 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} (C) 2026 K.Reincke: proTirone snippet [CC\PYGZhy{}BY\PYGZhy{}4.0]}
+\PYG{c+c1}{\PYGZsh{} converts a csv file of day data into the respective ini file: VP\PYGZhy{}1.0}
+
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{sys}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{mod\PYGZus{}dsp\PYGZus{}beta\PYGZus{}conv\PYGZus{}adapters}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{adapters}
+
+\PYG{c+c1}{\PYGZsh{} intermediate representation and hard\PYGZhy{}coded testdata}
+\PYG{n}{dd\PYGZus{}hard\PYGZus{}coded}\PYG{o}{=}\PYG{p}{(}
+\PYG{p}{\PYGZob{}} \PYG{l+s+s2}{\PYGZdq{}day\PYGZdq{}}\PYG{p}{:}\PYG{l+s+s2}{\PYGZdq{}2026\PYGZhy{}01\PYGZhy{}01\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}sunrise\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}08:29\PYGZdq{}}\PYG{p}{,}\PYG{l+s+s2}{\PYGZdq{}sunset\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}16:31\PYGZdq{}}\PYG{p}{,}\PYG{l+s+s2}{\PYGZdq{}durance\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}08:02\PYGZdq{}}\PYG{p}{\PYGZcb{},}
+\PYG{p}{\PYGZob{}} \PYG{l+s+s2}{\PYGZdq{}day\PYGZdq{}}\PYG{p}{:}\PYG{l+s+s2}{\PYGZdq{}2026\PYGZhy{}01\PYGZhy{}02\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}sunrise\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}08:29\PYGZdq{}}\PYG{p}{,}\PYG{l+s+s2}{\PYGZdq{}sunset\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}16:32\PYGZdq{}}\PYG{p}{,}\PYG{l+s+s2}{\PYGZdq{}durance\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}08:03\PYGZdq{}}\PYG{p}{\PYGZcb{})} 
+
+\PYG{n}{dd\PYGZus{}in\PYGZus{}file}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}dsp.lf/dsp.beta.csv\PYGZdq{}}
+\PYG{n}{dd\PYGZus{}out\PYGZus{}format}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}csv\PYGZdq{}}
+
+\PYG{k}{if} \PYG{p}{((}\PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{sys}\PYG{o}{.}\PYG{n}{argv}\PYG{p}{)}\PYG{o}{\PYGZgt{}}\PYG{l+m+mi}{1}\PYG{p}{))} \PYG{p}{:} 
+  \PYG{k}{match} \PYG{n}{sys}\PYG{o}{.}\PYG{n}{argv}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{]:}
+    \PYG{k}{case} \PYG{l+s+s2}{\PYGZdq{}INI\PYGZdq{}} \PYG{o}{|} \PYG{l+s+s2}{\PYGZdq{}ini\PYGZdq{}}\PYG{p}{:} \PYG{n}{dd\PYGZus{}out\PYGZus{}format}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}ini\PYGZdq{}}
+    \PYG{k}{case} \PYG{l+s+s2}{\PYGZdq{}test\PYGZdq{}}\PYG{p}{:} \PYG{n}{dd\PYGZus{}in\PYGZus{}file}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}dsp.lf/dsp.beta\PYGZhy{}t.csv\PYGZdq{}}
+\PYG{k}{if} \PYG{p}{((}\PYG{n+nb}{len}\PYG{p}{(}\PYG{n}{sys}\PYG{o}{.}\PYG{n}{argv}\PYG{p}{)}\PYG{o}{\PYGZgt{}}\PYG{l+m+mi}{2}\PYG{p}{))} \PYG{p}{:} 
+  \PYG{k}{match} \PYG{n}{sys}\PYG{o}{.}\PYG{n}{argv}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{]:}
+    \PYG{k}{case} \PYG{l+s+s2}{\PYGZdq{}INI\PYGZdq{}} \PYG{o}{|} \PYG{l+s+s2}{\PYGZdq{}ini\PYGZdq{}}\PYG{p}{:} \PYG{n}{dd\PYGZus{}out\PYGZus{}format}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}ini\PYGZdq{}}
+
+\PYG{c+c1}{\PYGZsh{} main}
+
+\PYG{n}{daydata}\PYG{o}{=}\PYG{n}{adapters}\PYG{o}{.}\PYG{n}{fill\PYGZus{}from\PYGZus{}csv}\PYG{p}{(}\PYG{n}{dd\PYGZus{}in\PYGZus{}file}\PYG{p}{)}
+\PYG{c+c1}{\PYGZsh{}daydata=dd\PYGZus{}hard\PYGZus{}coded}
+
+\PYG{k}{if} \PYG{p}{(}\PYG{n}{daydata}\PYG{p}{):}
+  \PYG{k}{if}\PYG{p}{(}\PYG{n}{dd\PYGZus{}out\PYGZus{}format}\PYG{o}{==}\PYG{l+s+s2}{\PYGZdq{}csv\PYGZdq{}}\PYG{p}{):} 
+    \PYG{n}{adapters}\PYG{o}{.}\PYG{n}{write\PYGZus{}as\PYGZus{}csv}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}res.lf/daydata.csv\PYGZdq{}}\PYG{p}{,}\PYG{n}{daydata}\PYG{p}{)}
+  \PYG{k}{else}\PYG{p}{:}
+    \PYG{n}{adapters}\PYG{o}{.}\PYG{n}{write\PYGZus{}as\PYGZus{}ini}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}res.lf/daydata.ini\PYGZdq{}}\PYG{p}{,}\PYG{n}{daydata}\PYG{p}{)} 
+\end{MintedVerbatim}

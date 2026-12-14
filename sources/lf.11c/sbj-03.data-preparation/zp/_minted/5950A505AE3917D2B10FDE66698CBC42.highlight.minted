@@ -1,0 +1,28 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZsh{} (C) 2026 K.Reincke: proTirone snippet [CC\PYGZhy{}BY\PYGZhy{}4.0]}
+
+\PYG{c+c1}{\PYGZsh{} converts a csv file of day data into the respective ini file: MVP}
+
+\PYG{c+c1}{\PYGZsh{} intermediate representation and hard\PYGZhy{}coded testdata}
+\PYG{n}{dd\PYGZus{}hard\PYGZus{}coded}\PYG{o}{=}\PYG{p}{[}
+\PYG{p}{\PYGZob{}} \PYG{l+s+s2}{\PYGZdq{}day\PYGZdq{}}\PYG{p}{:}\PYG{l+s+s2}{\PYGZdq{}2026\PYGZhy{}01\PYGZhy{}01\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}sunrise\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}08:29\PYGZdq{}}\PYG{p}{,}\PYG{l+s+s2}{\PYGZdq{}sunset\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}16:31\PYGZdq{}}\PYG{p}{,}\PYG{l+s+s2}{\PYGZdq{}durance\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}08:02\PYGZdq{}}\PYG{p}{\PYGZcb{},}
+\PYG{p}{\PYGZob{}} \PYG{l+s+s2}{\PYGZdq{}day\PYGZdq{}}\PYG{p}{:}\PYG{l+s+s2}{\PYGZdq{}2026\PYGZhy{}01\PYGZhy{}02\PYGZdq{}}\PYG{p}{,} \PYG{l+s+s2}{\PYGZdq{}sunrise\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}08:29\PYGZdq{}}\PYG{p}{,}\PYG{l+s+s2}{\PYGZdq{}sunset\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}16:32\PYGZdq{}}\PYG{p}{,}\PYG{l+s+s2}{\PYGZdq{}durance\PYGZdq{}}\PYG{p}{:} \PYG{l+s+s2}{\PYGZdq{}08:03\PYGZdq{}}\PYG{p}{\PYGZcb{}]} 
+
+\PYG{c+c1}{\PYGZsh{} adapters to read daydata from a file: }
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{fill\PYGZus{}from\PYGZus{}csv}\PYG{p}{(}\PYG{n}{filename}\PYG{p}{)} \PYG{p}{:}
+  \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}reading from csv file \PYGZlt{}}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{filename}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZgt{}\PYGZdq{}}\PYG{p}{)}
+  \PYG{n}{daydata}\PYG{o}{=}\PYG{p}{[]}
+  \PYG{k}{return} \PYG{n}{daydata}
+
+\PYG{c+c1}{\PYGZsh{} adapters to write daydata into a file}
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{write\PYGZus{}as\PYGZus{}csv}\PYG{p}{(}\PYG{n}{filename}\PYG{p}{,}\PYG{n}{daydata}\PYG{p}{):}
+  \PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+sa}{f}\PYG{l+s+s2}{\PYGZdq{}writing into csv file \PYGZlt{}}\PYG{l+s+si}{\PYGZob{}}\PYG{n}{filename}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZgt{}\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} main}
+\PYG{n}{dd\PYGZus{}csv\PYGZus{}file}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}res.lf/daydata.csv\PYGZdq{}}
+
+\PYG{n}{daydata}\PYG{o}{=}\PYG{n}{dd\PYGZus{}hard\PYGZus{}coded}
+\PYG{k}{if} \PYG{p}{(}\PYG{n}{daydata}\PYG{p}{):}
+  \PYG{n}{write\PYGZus{}as\PYGZus{}csv}\PYG{p}{(}\PYG{n}{dd\PYGZus{}csv\PYGZus{}file}\PYG{p}{,}\PYG{n}{daydata}\PYG{p}{)}
+
+\end{MintedVerbatim}

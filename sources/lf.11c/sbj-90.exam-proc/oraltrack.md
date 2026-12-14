@@ -45,6 +45,16 @@ Bewertung
 
 Lösung:
 
+* Konkreter Durchgang:
+  * lineare Schrittfolge mit Abfolge 
+    *  einschlafen, Amor, Seherin, Werwölfe, Hexe, aufwachen  (+ ggf. Jäger) 
+  * 
+* Generalisierter Durchgang
+  * Schleifendurchgang:
+    * einschlafen, Amor, Seherin, Werwölfe, Hexe, aufwachen  Variantenn (+ ggf. Jäger) 
+  * sind die Schritte EPK- bzw. BPMN-konform dokumentiert: 2P
+  * sind die Schritte gut visuell aufbereitet: 2P
+  
 
 ---
 
