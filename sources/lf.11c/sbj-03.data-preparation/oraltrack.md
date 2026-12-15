@@ -171,6 +171,7 @@ Warum: Editoren interpretieren Bytewerte und -folgen schon als Zeichen. Man sieh
 <span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:02**</span>
 
 Gesetzt, Sie fänden die gezeigten zwei Bytes nebeneinander mit den gezeigten Bits
+
 * [ ] Wie können Sie diese Bits / Bytes interpretieren?
 
 <!-- uebung::end -->
@@ -253,11 +254,64 @@ vgl.
 * [https://www.ascii-code.com/](https://www.ascii-code.com/)
 * [https://www.w3schools.com/charsets](https://www.w3schools.com/charsets)
 
-
 ---
 
 <!-- uebung::start -->
 <span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:03**</span>
+
+Das Ö hat den Unicodewert `U+00D6`. Der wird bei UTF8 'verdichtet zu `0xC396`.
+
+* [ ] Ermitteln Sie den reinen Zahlwert des UTF8-Ös ohne die Bits, die die Bytes zur UTF8-Kette verbinden.
+* [ ] Leiten Sie den Zusammenhang zwischen Unicode *Ö* und UTF8 *Ö* her.
+
+<!-- uebung::end -->
+
+Lösung:
+
+* `0xC396` setzt sich aus den Bytes `0xC3` und `0x96` zusammen.
+* `0xC3` steht für binär `11000011`.
+  * Die vorderen 3 Bits besagen, dass das UTF-Zeichen aus 2 Bytes besteht.
+  * Die folgenden 5 Bits `00011` sind Teil der Zeichennummer.
+* `0x96` steht für binär `10010110`
+  * Die vorderen 2 Bits besagen, das diesen Byte Teil einer UTF8-Bytekette ist.
+  * Die folgenden 6 Bits `010110` sind Teil der Zeichennummer.
+* Die reine Zeichennummer lautet also `11010110`
+* `11010110` steht hexadezimal für `0xD6`
+* Der Unicodewert von *Ö* lautet `U+00D6`
+  
+---
+
+---
+
+<!-- uebung::start -->
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:04**</span>
+
+* [ ] Bilden Sie manuell [ ;-) ] den UTF8-Wert zum Unicode `U+1F600`. 
+
+<!-- uebung::end -->
+
+Lösung: 
+
+* `01f600` sind vom Wert her 3 Bytes. 
+* UTF8 markiert in den anfänglichen Bits, 
+  * im ersten Byte, wieviele Bytes den UTF8-Code ausmachen
+  * in den folgenden Bytes mit dem Päfix ' 01', dass dieses Byte ein Teil der UTF-Byte-Kette ist.
+* Also braucht  `U+1F600` mindestens 4 Bytes. mit den Präfixen:
+  * 1.) 0b11110
+  * 2.) 0b10
+  * 3.) 0b10
+  * 4.) 0b10
+* 0x01F600  ergibt binär notiert `00011111011000000000`
+* Diese Bits müssen in die freien Bits der UFT8-Byte-Kette eingepasst werden: `00 - 011111 - 011000 - 000000` ->
+  * 1.) 0b11110000 = 0xF0
+  * 2.) 0b10011111 = 0x9F
+  * 3.) 0b10011000 = 0x98
+  * 4.) 0b10000000 = 0x80
+  
+---
+
+<!-- uebung::start -->
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:05**</span>
 
 * [ ] Konzipieren Sie einen Algorithmus für ein Bash-Skript, mit dem Sie die einzeilige Datei `dsp.alpha.xyz` so in mehrere Zeilen aufteilen können, dass pro Zeile ein Datensatz steht.
 * [ ] Formulieren Sie das Problem für eine jede Datenkonvertierung.
@@ -265,10 +319,44 @@ vgl.
 
 <!-- uebung::end -->
 
+Lösung:
+
+1. Finden Sie den Datensatzstartmarkanten (Hier immer YYYY-MM-DD oder ein verwandtes Datumsformat).
+2. Ermittel Sie, wie oft der LF-Ascii-Wert in einem Datensatz maximal hintereinander vorkommen könnte. (Hier: 3 mal: Systole, Diastole, Puls)
+3. Fügen Sie vor jedem Datensatz n+1 LFs ein.
+4. Testen, ob hinter jedem Datensatz n+1 Leerzeilen auftauchen.
+5. Wenn ja: löschen Sie alle Leerzeichen.
+6. Wenn nein: Finden Sie eine Ersetzung für den LF-Ascii-Wert in den Daten. Gibt es keine Alternative, können die Datensätze nicht konsistent in Zeilen separiert werden.
+
+
+**[→ ZP:Sheet:12]**
+
 ---
 
+<!-- uebung::start -->
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:06**</span>
 
-### [6] Verfahren beim Konverterbau **[→ ZP:Sheet:13]**
+* [ ] Laden Sie sich die Datei `dsp.beta.xyz` herunter.
+* [ ] Durchlaufen Sie mit diesen Daten alle Schritte der syntaktischen Aufbereitung:
+  * [ ] Stellen Sie eine Hypothese darüber auf, worum es bei diesen Daten geht.
+  * [ ] Finden Sie die Ordnung in den Dateien. (SYDA.A, SYDA.I)
+  * [ ] Modifizieren Sie die Daten in der Datei syntaktisch so, dass sie diese Ordnung widerspiegeln, ohne die Aussage zu ändern. (SYDA.F)
+  * [ ] Berichtigen Sie die Daten wo nötig syntaktisch. (SYDA.R)
+  * [ ] Berichtigen Sie die Daten wo unmittelbar erkennbar und möglich auch schon jetzt semantisch. (SEDA.K)
+
+<!-- uebung::end -->
+
+
+**[→ ZP:Sheet:13]**
+
+*Lösung*: 
+
+* (SYDA.A - SYDA.R + SEDA.K): Datenkorrektur 
+* Weltausschnitt der Daten: Tageslängen 
+
+---
+
+### [6] Verfahren beim Konverterbau **[→ ZP:Sheet:14]**
 
 Ein **Konverter**
 
@@ -315,7 +403,7 @@ Eine explizite Zwischenrepräsentation (mit hard-gecodeten Beispieldaten) mit Ad
 ---
 
 <!-- uebung::start -->
-<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:04**</span>
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:07**</span>
 
 Was wäre das MVP für einen Konverter für gegebene Inputdaten im Format IF und gewünschten Outputformat OF? 
 
@@ -326,7 +414,7 @@ Was wäre das MVP für einen Konverter für gegebene Inputdaten im Format IF und
 
 ---
 
-*Lösung*: Verschiedene Ansätze denkbar. Meine bevorzugte Variante:  **[→ ZP:Sheet:14]**
+*Lösung*: Verschiedene Ansätze denkbar. Meine bevorzugte Variante:  **[→ ZP:Sheet:15]**
 
 
 1. **MVP**: der leere Konverter mit hart-gecodeter initialisierter ZPR, Funktions-/Methodenhülsen und passendem *main*-Bereich
@@ -340,21 +428,12 @@ Begründung:
 * Ich schreibe immer zuerst ein leeres, aber strukturell möglichst komplettes Programm, damit der Rest nur 'Erweiterungsarbeit' ist.
 * Ich schreibe immer zuerst den Konverter 'Inputformat' nach 'Inputformat'. Das reduziert die Komplexität!
 
-**Zwischenübung zum Konverterbau**:
-
 ---
 
 <!-- uebung::start -->
-<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:05**</span>
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:08**</span>
 
-* [ ] Laden Sie sich die Datei `dsp.beta.xyz` herunter.
-* [ ] Durchlaufen Sie mit diesen Daten alle Schritte der syntaktischen Aufbereitung:
-  * [ ] Stellen Sie eine Hypothese darüber auf, worum es bei diesen Daten geht.
-  * [ ] Finden Sie die Ordnung in den Dateien. (SYDA.A, SYDA.I)
-  * [ ] Modifizieren Sie die Daten in der Datei syntaktisch so, dass sie diese Ordnung widerspiegeln, ohne die Aussage zu ändern. (SYDA.F)
-  * [ ] Berichtigen Sie die Daten wo nötig syntaktisch. (SYDA.R)
-  * [ ] Berichtigen Sie die Daten wo unmittelbar erkennbar und möglich auch schon jetzt semantisch. (SEDA.K)
-* [ ] Programmieren Sie in Python einen Konverter, der diese Daten im INI-Format ausgibt: (SYDA.K)
+* [ ] Programmieren Sie in Python einen Konverter, der diese bereinigten Daten von `dsp.beta.xyz` im INI-Format ausgibt: (SYDA.K)
   * [ ] Gehen Sie dabei gemäß MVP-Strategie vor.
   * [ ] Nutzen Sie so wenig wie möglich externe Bibliotheken.
 Hinweis:
@@ -367,22 +446,21 @@ Hinweis:
 
 *Lösung*: 
 
-* (SYDA.A, - SYDA.R + SEDA.K): Datenkorrektur 
-* Weltausschnitt der Daten: Tageslängen 
-* Konverter MVP:
+
+* Konverter MVP: **[→ ZP:Sheet:16]**
   * Die Funktionen sind insofern leer, als sie nur sagen, was sie tun, ohne es tatsächlich zu tun.
-* Konverter VP-0.1: 
+* Konverter VP-0.1: **[→ ZP:Sheet:17]**
   * Die hinzugefügte Schreibadapter
     * iteriert über die Liste von Dictionaries in den hardgecodete Testdaten (L21)
     * nutzt f-Strings, um einen Datensatz neu zusammenzusetzen und zu schreiben. (L22)
-* Konverter VP-0.2/3: : importierbares Modul mit
+* Konverter VP-0.2/3: **[→ ZP:Sheet:18]** : importierbares Modul mit
   * A) einem Leseadapter (L5ff)
     * liest die CSV zeilenweise ein (L10),
     * entfernt überflüssige Whitespaces vor und nach dem Datensatz,
     * spaltet die Zeile anhand der Kommata,
     * fügt ein entsprechendes Dictionary in die Liste der Datensätze hinzu,
   * B) einem weiteren Schreibadapter (analog zu VP-0.1). (L26ff)
-* Konverter VP-1.0: 
+* Konverter VP-1.0: **[→ ZP:Sheet:19]**
   * importiert Adapter-Modul
   * verwendet Kommandozeilenparameter um Zielformate etc. auswählbar zu machen
   * lässt die Daten einlesen (L25)
@@ -391,7 +469,7 @@ Hinweis:
 ---
 
 <!-- uebung::start -->
-<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:04**</span>
+<span style="color: green;">_ÜBUNG_</span> <span style="color:magenta;">**LF11C:Datenanalyse:09**</span>
 
 Arbeiten Sie diese Aufgabe als Team ab. Organisieren Sie sich gemeinsam so, dass 
 Sie selbst als Teil eines Subteams der Lösung zuarbeiten können. Die Aufgabe 
