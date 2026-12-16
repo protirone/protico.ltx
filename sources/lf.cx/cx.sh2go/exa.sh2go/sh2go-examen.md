@@ -15,16 +15,9 @@ Geben Sie vor der Klausur jedem Schüler einen Zettel mit 'seiner' Farbe.
 
 ## Schüleranweisung:
 
-Bitte laden Sie sich das tar.gz-Paket mit den bekannten Snippets und 
-den Klausuraufgaben herunter, entpacken Sie es in einem Ordner, in und mit 
-dem Sie ihre Linuxtools von der Bash aus erreichen.
-
-### **(I)** 
-
-Lösen Sie diejenigen Skriptaufgaben aus dem Ordner `snp.sh2go` auf die bekannte Weise,
-zu denen noch keine Lösungsdatei mitgeliefert ist. [2 PT pro Lösung]
-
-### **(II)** 
+Bitte laden Sie sich das Paket cx.sh2go-exa.zip  mit den Klausuraufgaben 
+herunter, entpacken Sie es in einem Ordner, in und mit dem Sie ihre 
+Linuxtools von der Bash aus erreichen.
 
 Im Ordner `exam.sh2go` finden Sie einen Ordner `xcolor-branded-files` und vier
 Shell-Script-Aufgaben `sh2go-exam-a.sh`, `sh2go-exam-b.sh`, `sh2go-exam-c.sh`
@@ -50,9 +43,6 @@ Hier die Aufgaben im Überblick:
 
 ---
 
-<br ><br >
-
----
 
 * _Aufgabe **B**_ [PT 5]: Schreiben Sie ein bash-Skript, das 
   * eine Liste aller in o.a. Dateien nach diesem Muster encodierten verwendete Farben ermittelt,
@@ -97,5 +87,3 @@ Im Einzelnen bewerte ich jede Aufgabe nach dem Prinzip:
 1. Funktioniert der Code = (2 Punkte)
 2. Ist er aussagekräftig kommentiert = (2 Punkte)
 3. Ist er elegant geschrieben = (1-2 Extrapunkte)
-
-Die gelösten Aufgaben aus Sektion (II) bringen Ausgleichspunkte
